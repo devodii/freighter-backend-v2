@@ -193,6 +193,11 @@ func (s *ServeCmd) Command() *cobra.Command {
 	cmd.Flags().StringVar(&s.Cfg.SwapConfig.SdexOrderbookTestnetURL, "swap-sdex-orderbook-testnet-url", "", "sdex-orderbook base URL for testnet classic swap quotes; Horizon answers when unset or when sdex-orderbook cannot")
 	cmd.Flags().StringVar(&s.Cfg.SwapConfig.SdexOrderbookFuturenetURL, "swap-sdex-orderbook-futurenet-url", "", "sdex-orderbook base URL for futurenet classic swap quotes; Horizon answers when unset or when sdex-orderbook cannot")
 
+	// Audits Config
+	cmd.Flags().StringVar(&s.Cfg.AuditsConfig.PortalURL, "audits-portal-url", "https://sorobansecurity.com", "Base URL of the Soroban Security Portal")
+	cmd.Flags().StringVar(&s.Cfg.AuditsConfig.PortalAPIKey, "audits-portal-api-key", "", "Soroban Security Portal API key; GET /api/v1/audits is disabled without it")
+	cmd.Flags().DurationVar(&s.Cfg.AuditsConfig.CacheTTL, "audits-cache-ttl", 24*time.Hour, "How long an audit answer is cached per wasm hash")
+
 	// Redis Config
 	cmd.Flags().StringVar(&s.Cfg.RedisConfig.ConnectionName, "redis-connection-name", "freighter-redis", "The name of the Redis connection")
 	cmd.Flags().StringVar(&s.Cfg.RedisConfig.Host, "redis-host", "localhost", "The Redis host")

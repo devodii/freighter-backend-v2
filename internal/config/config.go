@@ -20,6 +20,7 @@ type Config struct {
 	CoinbaseConfig      CoinbaseConfig
 	WalletBackendConfig WalletBackendConfig
 	SwapConfig          SwapConfig
+	AuditsConfig        AuditsConfig
 }
 
 type AppConfig struct {
@@ -148,6 +149,12 @@ type SwapConfig struct {
 	SdexOrderbookPubnetURL    string
 	SdexOrderbookTestnetURL   string
 	SdexOrderbookFuturenetURL string
+}
+
+type AuditsConfig struct {
+	PortalURL    string
+	PortalAPIKey string
+	CacheTTL     time.Duration
 }
 
 type PricesConfig struct {

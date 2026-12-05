@@ -80,6 +80,11 @@ MERIDIAN_PAY_STELLAR_HOUSE = "not-set"
 # Collectibles
 MAX_CONCURRENT_RPC_CALLS = "10"
 
+# Contract audits (Soroban Security Portal)
+AUDITS_PORTAL_URL = "not-set"
+AUDITS_PORTAL_API_KEY = "not-set"
+AUDITS_CACHE_TTL = "not-set"
+
 # Swap routing
 SWAP_LIFI_ENABLED = "not-set"
 SWAP_SOURCE_TIMEOUT_SECONDS = "not-set"
