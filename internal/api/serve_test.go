@@ -46,7 +46,7 @@ func testCfg(authMode string) *config.Config {
 		// looks like an auth regression. Tests that want the off state set it false
 		// explicitly (see WalletBackendRoutesDisabledNotRegistered).
 		WalletBackendRoutesEnabled: true,
-	}}
+	}, AuditsConfig: config.AuditsConfig{PortalAPIKey: "test"}}
 }
 
 // wildcardSegment matches a ServeMux path wildcard like {address} so tests can

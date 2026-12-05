@@ -27,6 +27,7 @@ import (
 	"github.com/stellar/freighter-backend-v2/internal/store"
 	"github.com/stellar/freighter-backend-v2/internal/types"
 	"github.com/stellar/freighter-backend-v2/internal/users"
+	"github.com/stellar/freighter-backend-v2/internal/utils"
 )
 
 const (
@@ -51,6 +52,7 @@ type ApiServer struct {
 	pricesService        types.PricesService
 	priceHistoryService  types.PriceHistoryService
 	tokenStatsService    types.TokenStatsService
+	auditsService        types.AuditsService
 	swapService          types.SwapService
 	assetSearchService   types.AssetSearchService
 	registry             *prometheus.Registry
@@ -129,6 +131,8 @@ func (s *ApiServer) initServices() error {
 		return err
 	}
 	s.walletBackendService = walletBackendService
+
+	s.auditsService = services.NewAuditsService(s.rpcService, s.redis, utils.NewUpstreamHTTPClient(), s.cfg.AuditsConfig.PortalURL, s.cfg.AuditsConfig.PortalAPIKey, s.cfg.AuditsConfig.CacheTTL)
 
 	stellarExpert := services.NewStellarExpertService(
 		s.cfg.PricesConfig.StellarExpertPubnetURL,
@@ -292,6 +296,7 @@ func (s *ApiServer) routes() ([]route, error) {
 	tokenPriceHistoryHandler := handlers.NewTokenPriceHistoryHandler(s.priceHistoryService)
 	tokenStatsHandler := handlers.NewTokenStatsHandler(s.tokenStatsService)
 	swapHandler := handlers.NewSwapHandler(s.swapService)
+	auditsHandler := handlers.NewAuditsHandler(s.auditsService)
 	assetSearchHandler := handlers.NewAssetSearchHandler(s.assetSearchService)
 	accountHistoryHandler, err := handlers.NewAccountHistoryHandler(
 		s.walletBackendService,
@@ -352,6 +357,7 @@ func (s *ApiServer) routes() ([]route, error) {
 		{http.MethodPost, "/api/v1/swap/quotes", handlers.CustomHandler(swapHandler.Quotes), true, false, true},
 		{http.MethodPost, "/api/v1/swap/tx", handlers.CustomHandler(swapHandler.Build), true, false, true},
 		{http.MethodGet, "/api/v1/token-price-history", handlers.CustomHandler(tokenPriceHistoryHandler.GetTokenPriceHistory), true, false, true},
+		{http.MethodGet, "/api/v1/audits", handlers.CustomHandler(auditsHandler.GetAudits), true, false, s.cfg.AuditsConfig.PortalAPIKey != ""},
 		{http.MethodGet, "/api/v1/token-stats", handlers.CustomHandler(tokenStatsHandler.GetTokenStats), true, false, true},
 		// StellarExpert's /asset list (search, and sorted lists such as
 		// trending) behind our API key and a shared cache. The wallets call
